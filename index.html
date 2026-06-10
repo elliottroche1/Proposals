@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentio × Proof of Coverage · Embedded Creative Partnership</title>
+<style>
+  :root{
+    --ink:#0a0a0a;
+    --sub:#5a5a5a;
+    --line:#e6e6e6;
+    --paper:#ffffff;
+    --wash:#f6f6f4;
+    --accent:#1a4dff;
+    --accent-soft:#eef1ff;
+    --pad:clamp(20px,5vw,40px);
+    --maxw:760px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Inter","Helvetica Neue",Helvetica,Arial,-apple-system,system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.55;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+  /* ---------- Type ---------- */
+  .eyebrow{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--sub);font-weight:600;
+  }
+  .num{
+    font-family:"SF Mono",ui-monospace,Menlo,monospace;
+    font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.04em;
+  }
+  h1{font-size:clamp(34px,7vw,58px);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:clamp(26px,5vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:.2em 0 .6em}
+  h3{font-size:clamp(20px,3.4vw,26px);font-weight:700;letter-spacing:-.01em;margin:0 0 .35em}
+  h4{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+  p{margin:0 0 1em;color:#1c1c1c}
+  .lead{font-size:clamp(19px,2.6vw,23px);line-height:1.45;color:#111}
+  .muted{color:var(--sub)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{font-weight:700}
+  /* ---------- Layout primitives ---------- */
+  section{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+  .sec-head{display:flex;gap:14px;align-items:baseline;margin-bottom:28px}
+  .quote{
+    font-size:clamp(22px,4vw,32px);font-weight:700;line-height:1.2;letter-spacing:-.015em;
+    margin:0 0 .8em;
+  }
+  ul.clean{list-style:none;margin:0 0 1em}
+  ul.clean li{position:relative;padding-left:20px;margin-bottom:.45em;color:#1c1c1c}
+  ul.clean li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--accent);border-radius:50%}
+  .divider{height:1px;background:var(--line);margin:0}
+  /* ---------- Hero ---------- */
+  .hero{padding:clamp(80px,16vw,150px) 0 20px}
+  #thesis{padding-top:20px}
+  .hero .kicker{display:flex;gap:10px;align-items:center;margin-bottom:30px;flex-wrap:wrap}
+  .badge{
+    display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:100px;color:var(--sub)
+  }
+  .hero h1 span{color:var(--accent)}
+  .hero .sub{margin-top:24px;font-size:clamp(18px,2.6vw,22px);color:var(--sub);max-width:56ch}
+  .hero .meta{margin-top:40px;font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:13px;color:var(--sub);letter-spacing:.04em}
+  /* ---------- Two paths ---------- */
+  .paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0 8px}
+  .path{border:1px solid var(--line);border-radius:14px;padding:26px 24px;background:var(--paper)}
+  .path.win{border-color:var(--ink);background:#0a0a0a;color:#fff}
+  .path.win .muted,.path.win .path-k{color:#b9b9b9}
+  .path.win h4{color:#fff}
+  .path h4{margin-bottom:18px}
+  .path-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+  .path.win .path-row{border-top-color:#262626}
+  .path-row:first-of-type{border-top:none}
+  .path-k{color:var(--sub);flex:0 0 auto}
+  .path-v{text-align:right;font-weight:600}
+  .closer{margin-top:34px;font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.01em;line-height:1.25}
+  /* ---------- Team ---------- */
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+  .member{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:24px 18px;border:1px solid var(--line);border-radius:14px}
+  .avatar{
+    flex:0 0 auto;width:72px;height:72px;border-radius:50%;overflow:hidden;background:var(--accent-soft);
+    color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;letter-spacing:.02em;margin-bottom:4px
+  }
+  .member .role{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);font-weight:600;margin:0;white-space:nowrap}
+  .member h3{font-size:18px;margin:0;white-space:nowrap}
+  .member p{font-size:14px;color:var(--sub);margin:0}
+  /* ---------- Formats ---------- */
+  .format{padding:34px 0;border-top:1px solid var(--line)}
+  .format:first-of-type{border-top:none}
+  .format .tag{font-style:italic;color:var(--sub);font-size:17px;margin-bottom:14px}
+  .why{
+    margin-top:18px;background:var(--wash);border-left:3px solid var(--accent);
+    padding:16px 20px;border-radius:0 10px 10px 0
+  }
+  .why .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+  .why p{margin:0;font-size:15.5px}
+  .specs{font-size:14.5px;color:var(--sub)}
+  /* ---------- Step progression ---------- */
+  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+  .step{border:1px solid var(--line);border-radius:14px;padding:22px}
+  .step .sn{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:13px;color:var(--accent);font-weight:600}
+  .step h3{font-size:19px;margin:10px 0 6px}
+  .step p{font-size:15px;margin:0;color:var(--sub)}
+  /* ---------- Case studies ---------- */
+  .cases{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+  .case{border:1px solid var(--line);border-radius:14px;padding:24px}
+  .case .name{font-weight:800;font-size:19px;letter-spacing:-.01em}
+  .case .desc{font-size:15px;color:var(--sub);margin:8px 0 16px}
+  .case .stat{font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .case .stat span{color:var(--accent)}
+  .case .sub2{font-size:13px;color:var(--sub);margin-top:4px}
+  /* ---------- Pricing ---------- */
+  .terms{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:13px;color:var(--sub);margin-bottom:24px;letter-spacing:.03em}
+  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .tier{border:1px solid var(--line);border-radius:16px;padding:30px 26px;position:relative;background:var(--paper)}
+  .tier.rec{border-color:var(--ink);box-shadow:0 12px 40px -18px rgba(0,0,0,.28)}
+  .rec-flag{position:absolute;top:-12px;right:22px;background:var(--accent);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:5px 12px;border-radius:100px}
+  .tier .tname{font-size:14px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--sub)}
+  .price{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:12px 0 2px}
+  .price small{font-size:16px;font-weight:600;color:var(--sub)}
+  .peryear{font-size:13px;color:var(--sub);margin-bottom:20px}
+  .tier h4{margin:18px 0 10px;font-size:12px}
+  .alacarte{margin-top:22px;border:1px dashed var(--line);border-radius:14px;padding:22px 24px;background:var(--wash)}
+  .alacarte h4{font-size:12px;margin-bottom:8px}
+  .alacarte p{margin:0;font-size:15.5px;color:#1c1c1c}
+  /* ---------- Roadmap ---------- */
+  .road{margin-top:26px;border-left:2px solid var(--line);padding-left:0}
+  .ritem{position:relative;padding:0 0 26px 30px}
+  .ritem::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+  .ritem:last-child{padding-bottom:0}
+  .ritem .when{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .ritem .what{font-size:16px;margin-top:4px}
+  /* ---------- Next steps / footer ---------- */
+  .next{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
+  .nstep{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:12px}
+  .nstep .nn{font-weight:800;color:var(--accent);font-size:18px}
+  footer{background:#0a0a0a;color:#fff;padding:clamp(64px,11vw,110px) 0}
+  footer h2{color:#fff}
+  footer .tagline{font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.1;max-width:18ch;color:#d8d8d8}
+  footer .contacts{margin-top:36px;display:flex;flex-direction:column;gap:8px;font-size:18px}
+  footer a{color:#fff;border-bottom:1px solid #3a3a3a;padding-bottom:1px}
+  footer a:hover{border-color:#fff;text-decoration:none}
+  footer .cstart{color:#8a8a8a;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px}
+  .note{font-size:13px;color:var(--sub)}
+  @media(max-width:640px){
+    .paths,.tiers,.cases,.steps,.next,.team{grid-template-columns:1fr}
+    .path-v{font-size:13.5px}
+    body{font-size:16px}
+  }
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .hero{padding-top:48px}
+    section{padding:48px 0}
+    .path,.tier,.member,.case,.step,.format,.why,.alacarte,.nstep,.ritem{break-inside:avoid;page-break-inside:avoid}
+    .sec-head{break-inside:avoid;break-after:avoid;page-break-after:avoid}
+    h1,h2,h3{break-after:avoid;page-break-after:avoid}
+    .rec-flag{top:6px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">
+      <span class="badge">Agentio × Proof of Coverage</span>
+      <span class="badge">Embedded Creative Partnership</span>
+    </div>
+    <h1>An entire content studio.<br><span>Live in two weeks.</span></h1>
+    <p class="sub">Everything the role is asking for, shipping at high velocity across the channels where you can grow, without the hire, the ramp, or a separate production budget.</p>
+    <div class="meta">PROPOSAL · 2026 · PREPARED FOR THE AGENTIO MARKETING TEAM</div>
+  </div>
+</header>
+
+<!-- ===================== 01 THESIS ===================== -->
+<section id="thesis">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><span class="eyebrow">The Thesis</span></div>
+    <p class="lead">The posting asks one person to concept, script, shoot, edit, direct talent, read platform trends, and shape strategy, all while staying relentlessly prolific. Even if you find them, you wait months, then fund the production around them.</p>
+
+    <div class="paths">
+      <div class="path">
+        <h4>Path A: Hire the Unicorn</h4>
+        <div class="path-row"><span class="path-k">Time to first content</span><span class="path-v">~3 months</span></div>
+        <div class="path-row"><span class="path-k">Headcount</span><span class="path-v">1 person</span></div>
+        <div class="path-row"><span class="path-k">All-in cost</span><span class="path-v">$197K-$289K / yr</span></div>
+        <div style="border-top:1px solid var(--line);padding:7px 0 5px;font-size:13px;color:var(--sub)">
+          <div style="display:flex;justify-content:space-between;gap:14px;padding:2px 0"><span>Salary (posted range)</span><span style="font-weight:600">$120K-$170K</span></div>
+          <div style="display:flex;justify-content:space-between;gap:14px;padding:2px 0"><span>Benefits &amp; equity</span><span style="font-weight:600">$20K-$30K, plus equity</span></div>
+          <div style="display:flex;justify-content:space-between;gap:14px;padding:2px 0"><span>Payroll taxes</span><span style="font-weight:600">$12K-$14K</span></div>
+          <div style="display:flex;justify-content:space-between;gap:14px;padding:2px 0"><span>Production budget</span><span style="font-weight:600">$45K-$75K, gear &amp; crew</span></div>
+        </div>
+        <div class="path-row"><span class="path-k">Coverage if they're out</span><span class="path-v">none</span></div>
+        <div class="path-row"><span class="path-k">Day-to-day management</span><span class="path-v">yours to run</span></div>
+      </div>
+      <div class="path win">
+        <h4>Path B: Proof of Coverage</h4>
+        <div class="path-row"><span class="path-k">Time to first content</span><span class="path-v">~2 weeks</span></div>
+        <div class="path-row"><span class="path-k">Headcount</span><span class="path-v">A 3-person studio</span></div>
+        <div class="path-row"><span class="path-k">All-in cost</span><span class="path-v">$150K-$210K / yr</span></div>
+        <div style="border-top:1px solid #262626;padding:7px 0 5px;font-size:13px;color:#b9b9b9">
+          <div style="display:flex;justify-content:space-between;gap:14px;padding:2px 0"><span>Benefits &amp; overhead</span><span style="font-weight:600;color:#fff">none, it's ours</span></div>
+          <div style="display:flex;justify-content:space-between;gap:14px;padding:2px 0"><span>Payroll taxes</span><span style="font-weight:600;color:#fff">none</span></div>
+          <div style="display:flex;justify-content:space-between;gap:14px;padding:2px 0"><span>Production budget</span><span style="font-weight:600;color:#fff">included</span></div>
+        </div>
+        <div class="path-row"><span class="path-k">Coverage</span><span class="path-v">a team, never one person</span></div>
+        <div class="path-row" style="align-items:center"><span class="path-k">Day-to-day management</span><span class="path-v">minimal, we self-direct</span></div>
+        <div class="path-row"><span class="path-k">First shoot</span><span class="path-v">within a week</span></div>
+      </div>
+    </div>
+
+    <p class="closer">We also suspect the full-time, in-office need is overestimated.</p>
+    <p class="muted">A full-time video content producer in the building might be more than the role actually requires. The real work happens on a handful of focused, well-organized shoot days. We capture in concentrated bursts and leave with more than enough to fill a full month of posting. You get the output, without a daily presence to manage.</p>
+  </div>
+</section>
+
+<!-- ===================== 02 STRATEGY ===================== -->
+<section id="strategy">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><span class="eyebrow">The Approach</span></div>
+    <h2>Build the engine. Stock the library.</h2>
+    <p class="lead">Every engagement runs two tracks at once. The content that ships this week, and the asset library you own forever.</p>
+
+    <div class="paths" style="margin-top:32px">
+      <div class="path">
+        <h4>Track One: The Content Engine</h4>
+        <p>A repeatable, high-velocity production system that ships consistently, prioritizing the channels where your ICP actually pays attention.</p>
+        <ul class="clean" style="margin-bottom:0">
+          <li>Brand &amp; product storytelling that makes the category make sense</li>
+          <li>Creator spotlights from inside your network</li>
+          <li>Thought-leadership with your founders and leadership team</li>
+          <li>Office and employee content, shipped at high frequency</li>
+        </ul>
+      </div>
+      <div class="path">
+        <h4>Track Two: The Content Library</h4>
+        <p>Every shoot, from events to office to creator sessions, is captured, logged, and organized into a library Agentio owns. The B-roll, interviews, and verité footage compound into a moat your competitors can't buy and a future you can cut down for years, including a long-form documentary that charts the company's rise as it happens.</p>
+        <ul class="clean" style="margin-bottom:0">
+          <li>All footage logged and organized monthly</li>
+          <li>Creator and customer interviews banked for future series</li>
+          <li>Event and culture coverage stockpiled for recruiting and brand</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px">The team you're embedding</h3>
+    <p class="muted">Not one hire, an entire studio on staff. A high-agency team that embeds, self-directs, and needs little oversight.</p>
+    <div class="team">
+      <div class="member">
+        <div class="avatar" style="background:url('Elliott%20Headshot.jpg') center 15%/cover no-repeat"></div>
+        <h3>Elliott Roche</h3>
+        <div class="role">Executive Producer</div>
+        <p>Vision, strategy, and client partnership.</p>
+      </div>
+      <div class="member">
+        <div class="avatar" style="background:url('WhatsApp%20Image%202026-06-10%20at%2019.05.36%20(1).jpeg') center 30%/cover no-repeat"></div>
+        <h3>Michael Cunningham</h3>
+        <div class="role">Creative Director</div>
+        <p>On-site direction, filming, and post-production.</p>
+      </div>
+      <div class="member">
+        <div class="avatar" style="background:url('marat-headshot-sq.jpg') center 20%/cover no-repeat"></div>
+        <h3>Marat Pinchuk</h3>
+        <div class="role">Post-Production Editor</div>
+        <p>Social cuts, short-form edits, distribution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 CONTENT PLAN ===================== -->
+<section id="plan">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><span class="eyebrow">The Content Plan</span></div>
+    <h2>Four formats. One content engine.</h2>
+    <p class="lead">The exact mix the role calls for. Brand, creator, employee, and proof, running on repeat.</p>
+
+    <div class="format">
+      <span class="num">FORMAT 01</span>
+      <h3 style="margin-top:8px">Brand &amp; Product Storytelling</h3>
+      <p class="tag">"Make the category make sense."</p>
+      <p>Sharp, human explainers and thought-leadership that translate a technical, $800B-ad-ecosystem story into something a marketer feels in three seconds, built around your founders and leadership.</p>
+      <p class="specs">Long- and short-form · LinkedIn, YouTube, X · optimized per platform</p>
+      <div class="why"><div class="lbl">Why this matters →</div><p>Agentio is defining a category. Your founder built one at Cameo already. The brand that explains the category best owns it.</p></div>
+    </div>
+
+    <div class="format">
+      <span class="num">FORMAT 02</span>
+      <h3 style="margin-top:8px">Creator Spotlights</h3>
+      <p class="tag">"Put the creators on camera."</p>
+      <p>Authentic features built with creators from your own network, the people you pay in proportion to the value they create. Proof you understand creators because you put them at the center.</p>
+      <p class="specs">Short-form first · IG Reels, TikTok, YouTube Shorts · creator-led edits</p>
+      <div class="why"><div class="lbl">Why this matters →</div><p>"Agentio gets creators" isn't a claim you can write. It's one you have to show.</p></div>
+    </div>
+
+    <div class="format">
+      <span class="num">FORMAT 03</span>
+      <h3 style="margin-top:8px">Office &amp; Employee Content</h3>
+      <p class="tag">"Fast, frequent, on-brand."</p>
+      <p>The fast, native, in-office content the posting asks for. Team, culture, behind-the-scenes, and reactions to platform shifts, shipped while the moment is still warm.</p>
+      <p class="specs">High-cadence · IG, TikTok, LinkedIn · rapid turnaround</p>
+      <div class="why"><div class="lbl">Why this matters →</div><p>Volume and personality are what build a following. This is the engine room.</p></div>
+    </div>
+
+    <div class="format">
+      <span class="num">FORMAT 04</span>
+      <h3 style="margin-top:8px">Case Studies &amp; Event Coverage</h3>
+      <p class="tag">"Proof, on the record."</p>
+      <p>Polished case studies with brands like Uber, DoorDash and Bombas, plus live coverage of the events where the creator economy shows up, captured, cut, and live fast.</p>
+      <p class="specs">Polished long-form + social cuts · LinkedIn, YouTube · same-week event turns</p>
+      <div class="why"><div class="lbl">Why this matters →</div><p>Performance marketers buy on evidence. This format is the evidence, made shareable.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 PATH FORWARD ===================== -->
+<section id="path-forward">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">04</span><span class="eyebrow">Where It Builds To</span></div>
+    <h2>From content engine to category leadership.</h2>
+    <p class="lead">The retainer is the foundation. Here's the escalation it unlocks.</p>
+    <div class="steps">
+      <div class="step"><span class="sn">01</span><h3>The Content Engine</h3><p>A consistent, high-quality presence on your priority channels, expanding outward as each one proves out.</p></div>
+      <div class="step"><span class="sn">02</span><h3>A Signature Series</h3><p>A flagship show. A recurring creator-economy series that becomes appointment viewing for your market.</p></div>
+      <div class="step"><span class="sn">03</span><h3>Category Voice</h3><p>Your team scaled Cameo to $500M and defined a creator category once already. We turn that credibility into founder-led thought leadership and make Agentio the defining voice of this one.</p></div>
+      <div class="step"><span class="sn">04</span><h3>The Flagship Film</h3><p>A brand documentary on the creator economy, cut largely from a library you've already banked.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 WHY US ===================== -->
+<section id="why-us">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">05</span><span class="eyebrow">Why Us</span></div>
+    <h2>We've built this. For companies like yours.</h2>
+    <p class="lead">Embedded content engines for venture-backed companies, shipping at volume, on deadline.</p>
+    <div class="cases">
+      <div class="case">
+        <div class="name">Legion</div>
+        <div class="desc">Investor interview series, produced end-to-end.</div>
+        <div class="stat"><span>$200M</span> in commits</div>
+        <div class="sub2">350K+ views across the series</div>
+      </div>
+      <div class="case">
+        <div class="name">Solana</div>
+        <div class="desc">Documentary and live event coverage.</div>
+        <div class="stat"><span>3M+</span> views</div>
+        <div class="sub2">73 clips · 2 conferences covered</div>
+      </div>
+      <div class="case">
+        <div class="name">Helium</div>
+        <div class="desc">Long-form series, first six episodes.</div>
+        <div class="stat"><span>1.3M+</span> views</div>
+        <div class="sub2">6 platforms · full series build</div>
+      </div>
+      <div class="case">
+        <div class="name">DAWN</div>
+        <div class="desc">Product launch on a tight clock.</div>
+        <div class="stat"><span>3 days</span> notice</div>
+        <div class="sub2">NYC shoot · delivered on time</div>
+      </div>
+    </div>
+    <p style="margin-top:24px"><a href="https://proofofcoverage.xyz">See our work across projects →</a></p>
+  </div>
+</section>
+
+<!-- ===================== 06 INVESTMENT ===================== -->
+<section id="investment">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">06</span><span class="eyebrow">Investment</span></div>
+    <h2>Two formats. One creative team.</h2>
+    <p class="terms">3-MONTH INITIAL TRIAL TERM · 12-MONTH THEREAFTER · CANCEL WITH 30 DAYS' NOTICE</p>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tname">Foundation</div>
+        <div class="price">$12,500<small>/mo</small></div>
+        <div class="peryear">$150,000 / year · all-in</div>
+        <h4>Each month</h4>
+        <ul class="clean">
+          <li>2 shoot days (back-to-back)</li>
+          <li>2 Brand &amp; Product videos</li>
+          <li>1 Creator Spotlight</li>
+          <li>1 Case Study</li>
+          <li>Office and employee content</li>
+          <li>Social cuts from every piece of content</li>
+          <li>Organized monthly content library</li>
+        </ul>
+        <h4>Cadence</h4>
+        <ul class="clean">
+          <li>Weekly check-in, monthly review</li>
+          <li>Editorial calendar, ad-hoc asks</li>
+          <li>Travel and accommodation covered</li>
+        </ul>
+      </div>
+      <div class="tier rec">
+        <span class="rec-flag">Recommended</span>
+        <div class="tname">Full Studio</div>
+        <div class="price">$17,500<small>/mo</small></div>
+        <div class="peryear">$210,000 / year · all-in</div>
+        <h4>Each month</h4>
+        <ul class="clean">
+          <li>4 shoot days</li>
+          <li>3 Brand &amp; Product videos</li>
+          <li>1 Motion-graphics product video</li>
+          <li>2 Creator Spotlights</li>
+          <li>1 Case Study or Event coverage</li>
+          <li>Office and employee content</li>
+          <li>Social cuts from every piece of content</li>
+          <li>Monthly content library</li>
+        </ul>
+        <h4>Cadence</h4>
+        <ul class="clean">
+          <li>Weekly all-hands, monthly review</li>
+          <li>Editorial calendar, ad-hoc asks</li>
+          <li>Travel and accommodation covered</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="alacarte">
+      <h4>Want something else?</h4>
+      <p>These two packages are a starting point, not a ceiling. Tell us exactly what you're trying to accomplish, whether that's a launch film, a recurring series, event coverage, or a recruitment push, and we'll build an à la carte package shaped around your specific goals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 ROADMAP ===================== -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">07</span><span class="eyebrow">First 90 Days</span></div>
+    <h2>Recording in a week. Live in two.</h2>
+    <div class="road">
+      <div class="ritem"><div class="when">Week 1</div><div class="what">Kickoff, brand voice and ICP locked. Shoot days back-to-back, in the can.</div></div>
+      <div class="ritem"><div class="when">Week 2</div><div class="what">First content live, days after the shoot.</div></div>
+      <div class="ritem"><div class="when">Month 1</div><div class="what">Full library from the shoot organized and handed over. Next shoot booked.</div></div>
+      <div class="ritem"><div class="when">Month 2</div><div class="what">Output running at full weekly cadence across your priority channels.</div></div>
+      <div class="ritem"><div class="when">Month 3</div><div class="what">Review against engagement goals. Optimize the mix.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 NEXT STEPS ===================== -->
+<section id="next">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">08</span><span class="eyebrow">Next Steps</span></div>
+    <h2>Let's get to work.</h2>
+    <div class="next">
+      <div class="nstep"><span class="nn">1</span><div><strong>Choose your tier.</strong><br><span class="muted">Foundation or Full Studio.</span></div></div>
+      <div class="nstep"><span class="nn">2</span><div><strong>Sign and start.</strong><br><span class="muted">Simple agreement, 3-month trial term.</span></div></div>
+      <div class="nstep"><span class="nn">3</span><div><strong>Week-one deep dive.</strong><br><span class="muted">Voice, ICP, and calendar locked.</span></div></div>
+      <div class="nstep"><span class="nn">4</span><div><strong>First content live.</strong><br><span class="muted">Within 2 weeks. Guaranteed.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <p class="tagline">Telling stories that move markets.</p>
+    <div class="contacts">
+      <div class="cstart">Get in touch · Michael Cunningham</div>
+      <a href="tel:+447926484334">+44 7926 484334</a>
+      <a href="mailto:michael@proofofcoverage.xyz">michael@proofofcoverage.xyz</a>
+      <a href="https://proofofcoverage.xyz">https://proofofcoverage.xyz</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
